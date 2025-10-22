@@ -1,0 +1,32 @@
+[project]
+name = "orm"
+version = "0.1.0"
+description = "Projekt zaliczeniowy z przedmiotu Programowanie w Pythonie, ćwiczenia II - deklaracja modeli i tworzenie bazy danych"
+authors = [
+    {name = "Grzegorz Ziolo",email = "12894466+21010@users.noreply.github.com"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic (>=1.17.0,<2.0.0)",
+    "sqlalchemy (>=2.0.44,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=8.4.2,<9.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "orm", from = "src"}]
+
+[project.scripts]
+setup_db = "orm.main:main"
+review_db = "orm.review:main"
+
+
